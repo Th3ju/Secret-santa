@@ -1,0 +1,17 @@
+services:
+  secret-santa:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      # À changer avant le premier démarrage
+      ADMIN_PASSWORD: "changez-moi"
+      # Adresse que les participants utiliseront (sert à fabriquer les liens)
+      # Exemple : "http://192.168.1.20:8000"
+      BASE_URL: ""
+    volumes:
+      - santa-data:/data
+
+volumes:
+  santa-data:
